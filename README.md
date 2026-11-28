@@ -7,31 +7,32 @@ RIPPLE is a thinking tool that shows how one decision can set off a chain reacti
 > Every outcome in RIPPLE is a hypothetical possibility, not a prediction or verified forecast.
 
 ## Screenshots
+<img width="1002" height="621" alt="image" src="https://github.com/user-attachments/assets/2431373c-6b8e-4697-86a1-4f5bc79e2290" />
 
 ### Home
-![Home page](screenshots/home.png)
+<img width="1428" height="898" alt="image" src="https://github.com/user-attachments/assets/3346c8f1-5bcf-410b-b982-8c881a8f42ce" />
+
+
 
 ### Playground
 The consequence graph for a scenario, with futures, stakeholder filters and a time filter.
 
-![Playground](screenshots/playground.png)
+
+
+<img width="1432" height="890" alt="image" src="https://github.com/user-attachments/assets/f2c2d06d-d088-48ae-944c-c1d5cb5861e2" />
 
 ### Node details
 Select a consequence to inspect, edit and annotate it.
 
-![Expanded graph with a selected consequence](screenshots/node-details.png)
+<img width="1437" height="895" alt="image" src="https://github.com/user-attachments/assets/d7889891-0ef6-4ccb-9b67-31af82f31689" />
 
 ### Parallel futures
-![Side-by-side comparison of alternative futures](screenshots/parallel-futures.png)
+<img width="1431" height="896" alt="image" src="https://github.com/user-attachments/assets/81afe1fb-9bab-474d-a06a-173d2167be81" />
 
-### Impact explorer
-![Impact charts](screenshots/impact-explorer.png)
-
-### Create a scenario
-![Scenario creation with the AI assistant](screenshots/create-scenario.png)
 
 ### Report
-![Scenario report](screenshots/report.png)
+<img width="1436" height="890" alt="image" src="https://github.com/user-attachments/assets/2697b681-1d70-42a6-86e4-3aaeff709008" />
+
 
 ## Features
 
