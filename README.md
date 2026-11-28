@@ -143,4 +143,4 @@ The browser sends all AI requests to `POST /api/ai` as `{ "action": "...", "payl
 
 ## Author
 
-**Sherene**
+**Sancho**
