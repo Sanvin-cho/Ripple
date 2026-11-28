@@ -1,54 +1,90 @@
 # RIPPLE
 
-> _Add one line here: what RIPPLE does and who it is for._
+**One decision. Infinite consequences.**
 
-## About
+RIPPLE is a thinking tool that shows how one decision can set off a chain reaction. Pick a built-in scenario or describe your own situation, then explore its immediate, secondary and longer-term consequences as an interactive graph. Google Gemini powers the AI features.
 
-_Write 2–3 sentences about the problem RIPPLE solves and how it uses Gemini._
+> Every outcome in RIPPLE is a hypothetical possibility, not a prediction or verified forecast.
 
 ## Screenshots
 
-### Home page
+### Home
+![Home page](screenshots/home.png)
 
-![RIPPLE home page](screenshots/home.png)
+### Playground
+The consequence graph for a scenario, with futures, stakeholder filters and a time filter.
 
-### Main feature
+![Playground](screenshots/playground.png)
 
-![RIPPLE main feature](screenshots/feature.png)
+### Node details
+Select a consequence to inspect, edit and annotate it.
 
-### Results
+![Expanded graph with a selected consequence](screenshots/node-details.png)
 
-![RIPPLE results view](screenshots/results.png)
+### Parallel futures
+![Side-by-side comparison of alternative futures](screenshots/parallel-futures.png)
+
+### Impact explorer
+![Impact charts](screenshots/impact-explorer.png)
+
+### Create a scenario
+![Scenario creation with the AI assistant](screenshots/create-scenario.png)
+
+### Report
+![Scenario report](screenshots/report.png)
 
 ## Features
 
-- _Feature 1_
-- _Feature 2_
-- _Feature 3_
+- **Consequence graph:** pan, zoom, expand and collapse branches; edit, add or delete nodes; undo and redo
+- **Six built-in scenarios:** The Cancelled Festival, The Four-Day Work Week, The Plastic Ban, The AI Classroom, Free Public Transport and The Campus Phone Ban
+- **Parallel futures:** compare up to three futures side by side
+- **Filters:** focus on particular stakeholders or a time horizon
+- **Impact explorer:** illustrative scores by dimension, stakeholder, timeline and uncertainty
+- **Your own scenarios:** describe a situation for Gemini, or fill in the form and use the local rule-based engine
+- **Reports and export:** save as PDF, export the graph as PNG or the scenario as JSON
+- **Presentation and demo modes:** walk through a scenario step by step
 
-## Built With
+### AI features (need a Gemini key)
 
-- [Node.js](https://nodejs.org)
-- Google Gemini API
+- Turn an informal description into a structured scenario
+- Expand a consequence, find overlooked effects or explore another path
+- Explain, challenge or suggest ways to prevent an outcome
+- Generate alternative futures, impact analysis and written reports
+- Chat with **Ask RIPPLE AI** about the active scenario
+
+AI-generated graphs pass a local quality check that flags vague, repetitive or unrelated nodes, asks Gemini for one repair, and removes nodes that are still flagged.
+
+## Tech Stack
+
+| Part | Technology |
+|---|---|
+| Frontend | HTML, CSS, vanilla JavaScript, SVG |
+| Backend | Node.js, Express |
+| AI | Google Gemini via `@google/genai` |
+| Configuration | `dotenv` |
+| Storage | Browser `localStorage` |
 
 ## Getting Started (Windows)
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) (LTS version), installed once
-- A Gemini API key
+- [Node.js](https://nodejs.org) (LTS version)
+- A Gemini API key from [Google AI Studio](https://aistudio.google.com)
 - Google Chrome
 
 ### Installation
 
-1. Put the whole project folder somewhere on your computer, for example `C:\ripple-local`.
-2. Open the file named `.env` in Notepad.
-3. Replace `paste-your-key-here` with your Gemini API key (no quotes, no spaces), then save.
+1. Put the project folder somewhere on your computer, for example `C:\ripple-local`.
+2. Open the folder, click the address bar, type `cmd` and press **Enter**.
+3. Create your settings file:
 
-   > Can't see `.env`? In File Explorer, go to **View > Show > Hidden items**.
+   ```bat
+   if not exist .env copy .env.example .env
+   notepad .env
+   ```
 
-4. Open the project folder, click the address bar, type `cmd`, and press **Enter**.
-5. Install the dependencies and start the app:
+4. Replace `paste-your-key-here` with your Gemini key (no quotes, no spaces) and save.
+5. Install and start:
 
    ```bash
    npm install
@@ -57,20 +93,52 @@ _Write 2–3 sentences about the problem RIPPLE solves and how it uses Gemini._
 
 6. Open <http://localhost:3000> in Chrome.
 
-## Usage
+Keep the terminal window open while using RIPPLE. Press **Ctrl+C** to stop it. After changing `.env`, stop and run `npm start` again.
 
-- Keep the terminal (black) window open while using RIPPLE.
-- Press **Ctrl+C** in that window to stop the app.
-- If you change your API key, stop the app and run `npm start` again.
+## Configuration
 
-## Security
+| Variable | Purpose | Default |
+|---|---|---|
+| `GEMINI_API_KEY` | Your Gemini API key (required for AI features) | none |
+| `GEMINI_MODEL` | Gemini model to use | `gemini-3.8-flash` |
+| `PORT` | Local server port | `3000` |
 
-Never share or upload your real API key. If you publish this project with Git, add these lines to a `.gitignore` file before your first commit:
+## Project Structure
 
-```gitignore
-.env
-node_modules/
+```text
+ripple-local/
+├── public/
+│   └── favicon.svg
+├── screenshots/
+├── .env.example
+├── .gitignore
+├── index.html          # User interface and local rule engine
+├── server.js           # Express server and Gemini integration
+├── package.json
+├── package-lock.json
+└── README.md
 ```
+
+## API
+
+The browser sends all AI requests to `POST /api/ai` as `{ "action": "...", "payload": { } }`.
+
+| Action | What it does |
+|---|---|
+| `generate_scenario` | Builds a scenario from a description |
+| `expand_consequence` | Adds downstream, overlooked or alternative effects |
+| `explain_consequence` | Explains, challenges or simplifies a node |
+| `generate_alternatives` | Proposes alternative decisions |
+| `analyze_impact` | Analyses the current graph |
+| `generate_report` | Writes a report |
+| `ask_ripple` | Answers questions about the scenario |
+
+## Privacy and Security
+
+- The API key stays on the local server and is never sent to the browser.
+- `.env` is listed in `.gitignore`. Never commit or share it.
+- The server listens only on your own computer (`127.0.0.1`).
+- Scenarios are saved in your browser. Text and scenario details used in AI features are sent to Google Gemini.
 
 ## Author
 
